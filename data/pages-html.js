@@ -26,21 +26,22 @@ window.PAGES_HTML = [
 /* ===== index.html ===== */
 { f: "index.html", p: "home", t: "Hay Tour: Tour du lịch nước ngoài trọn gói",
  h: `<main id="main">
-<div class="phim">
-<section class="mo" id="mo" aria-label="Phim giới thiệu Hay Tour">
-  <div class="man vua" id="man">
-    <div id="canh"></div>
-    <div class="chu le"><div id="cau"></div></div>
-    <div class="duoi le"><a class="nut" id="chon" href="#sap-di">Chọn chuyến đi</a><div class="vach"></div><p class="noi"></p><button type="button" class="dung" aria-label="Tạm dừng phim"></button></div>
+<section class="ht-hybrid" aria-labelledby="ht-hybrid-title">
+  <img class="ht-hybrid__image" src="assets/hero-hoa/hunza-1280.webp" srcset="assets/hero-hoa/hunza-720.webp 720w, assets/hero-hoa/hunza-1280.webp 1280w, assets/hero-hoa/hunza-2000.webp 2000w" sizes="100vw" alt="" fetchpriority="high" width="1280" height="509">
+  <div class="ht-hybrid__content">
+    <p class="ht-hybrid__brand">Đi tour <span>Hay</span>. Không đi lối mòn.</p>
+    <h1 id="ht-hybrid-title">Mùa hoa mơ nở<br>dưới chân núi tuyết.</h1>
+    <form class="ht-hybrid__search" action="tours.html" method="get" role="search" aria-label="Tìm tour">
+      <label class="ht-hybrid__destination"><span class="ht-hybrid__sr">Quý khách muốn đi đâu?</span><input type="search" name="q" placeholder="Quý khách muốn đi đâu?" enterkeyhint="search"></label>
+      <label class="ht-hybrid__month"><span class="ht-hybrid__sr">Tháng đi</span><select name="month" id="ht-hybrid-month"><option value="">Tháng nào cũng được</option></select></label>
+      <button type="submit">Tìm tour</button>
+    </form>
   </div>
 </section>
-<section class="loi le"><p>Hay Tour đưa Quý khách đến những nơi ít người Việt từng đặt chân. Đoàn nhỏ, trưởng đoàn Việt Nam đi cùng từ đầu đến cuối. Vé bay, khách sạn, bữa ăn, visa đều có người lo.</p></section>
-<section id="tam" aria-label="Hành trình nổi bật"></section>
-</div>
 <section class="section" id="sap-di" aria-labelledby="up-title">
     <div class="container">
       <div class="section-head">
-        <div><span class="eyebrow">Đăng ký sớm, giữ chỗ đẹp</span><h2 id="up-title">Tour sắp khởi hành</h2></div>
+        <div><span class="eyebrow">Đăng ký sớm, giữ chỗ đẹp</span><h2 id="up-title">TOUR CHẮC CHẮN KHỞI HÀNH</h2></div>
         <a class="btn btn-outline only-wide" href="lich-khoi-hanh.html">Xem toàn bộ lịch khởi hành</a>
       </div>
       <div class="grid" id="upcoming"></div>

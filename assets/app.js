@@ -972,9 +972,16 @@ function haytourApp() {
   }
   /* ===== TRANG CHỦ ===== */
   function pageHome() {
-    window.__phim();
-    var up = TOURS.filter(function (t) { return t.open.length; }).sort(function (a, b) { return a.open[0].start - b.open[0].start; }).slice(0, 6);
-    $('#upcoming').innerHTML = up.map(card).join('');
+    var hybridMonth = $('#ht-hybrid-month');
+    if (hybridMonth) hybridMonth.innerHTML = monthOptions('');
+    // Không lấy "Đang nhận khách" hoặc "Lịch dự kiến" làm xác nhận.
+    var up = TOURS.map(function (t) {
+      var confirmed = t.open.filter(function (d) { return /^(chắc chắn(?: khởi hành)?|đã xác nhận khởi hành)$/i.test((d.state || '').trim()); });
+      if (!confirmed.length) return null;
+      var prices = confirmed.map(function (d) { return d.price; }).filter(Boolean);
+      return Object.assign({}, t, { deps: confirmed, open: confirmed, weekly: false, price: prices.length ? Math.min.apply(null, prices) : 0 });
+    }).filter(Boolean).sort(function (a, b) { return a.deps[0].start - b.deps[0].start; }).slice(0, 6);
+    $('#upcoming').innerHTML = up.length ? up.map(card).join('') : '<p class="ht-hybrid__availability">Chưa có lịch được xác nhận trong dữ liệu đang hiển thị. Quý khách có thể xem toàn bộ lịch khởi hành bên dưới.</p>';
     initExplore();
     googleReview();
     var rare = TOURS.filter(function (t) { return t.rare; }).sort(function (a, b) { return (a.deps[0] ? a.deps[0].start : 9e15) - (b.deps[0] ? b.deps[0].start : 9e15); }).slice(0, 6);
